@@ -1,0 +1,26 @@
+﻿{
+  "name": "AI Telugu Comedy Studio",
+  "short_name": "Comedy Studio",
+  "description": "Unlimited Telugu village comedy scripts with shot-by-shot AI video prompts",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1220",
+  "theme_color": "#e94560",
+  "lang": "te",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

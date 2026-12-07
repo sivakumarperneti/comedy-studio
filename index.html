@@ -1,0 +1,774 @@
+﻿<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>AI తెలుగు కామెడీ స్టూడియో</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#e94560">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comedy Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Noto Sans Telugu',system-ui,-apple-system,sans-serif;background:#0f1220;color:#e0e6ee;min-height:100vh;padding:14px;display:flex;justify-content:center}
+.app{max-width:960px;width:100%;background:#161a2e;border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid #232a4a}
+h1{font-size:1.5rem;text-align:center;color:#e94560;margin-bottom:2px}
+.subhead{text-align:center;color:#7a8aa0;font-size:.8rem;margin-bottom:16px}
+.panel{background:#11162a;border:1px solid #232a4a;border-radius:14px;padding:14px;margin-bottom:14px}
+.panel h3{font-size:.85rem;color:#8fa8c8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:600}
+details summary{cursor:pointer;color:#8fa8c8;font-size:.9rem;font-weight:600;list-style:none;padding:4px 0;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:#e94560}
+details[open] summary::before{content:"▾ "}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:600px){.setup-grid{grid-template-columns:1fr}}
+label{display:block;font-size:.75rem;color:#7a8aa0;margin-bottom:4px;font-weight:600}
+input,select{width:100%;background:#0a0e1a;border:1px solid #2a3454;color:#d5e0ea;padding:9px 11px;border-radius:9px;font-size:.88rem;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:#e94560}
+.hint{font-size:.72rem;color:#556680;margin-top:4px;line-height:1.4}
+.hint a{color:#4ecdc4;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#1a2240;color:#8fa8c8;padding:7px 13px;border-radius:20px;font-size:.82rem;cursor:pointer;border:1px solid #2a3454;transition:.15s;user-select:none}
+.chip:hover{border-color:#e94560}
+.chip.on{background:#e94560;color:#fff;border-color:#e94560;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{background:#e94560;color:#fff;border:none;padding:13px 22px;border-radius:40px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
+button:hover{background:#c73650}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.alt{background:#1a2240;color:#b8c8dc;border:1px solid #2a3454}
+button.alt:hover{background:#232c4c}
+#genBtn{flex:2 1 240px;font-size:1.05rem}
+#status{margin-bottom:12px;font-size:.88rem;display:none;padding:12px 16px;border-radius:10px;line-height:1.5}
+#status.loading{display:block;background:#1a2240;color:#4ecdc4;border:1px solid #2a4a54}
+#status.error{display:block;background:#3a1020;color:#ff8fa0;border:1px solid #6a2038}
+#status.ok{display:block;background:#0f2a1e;color:#3ddc84;border:1px solid #1f5a3e}
+.script-head{background:linear-gradient(135deg,#1e1232,#12182e);border:1px solid #3a2a5a;border-radius:14px;padding:16px;margin-bottom:14px}
+.script-head h2{color:#e94560;font-size:1.2rem;line-height:1.4;margin-bottom:6px}
+.hookline{color:#ffd166;font-weight:600;font-size:.95rem;margin-bottom:6px;line-height:1.4}
+.logline{color:#8fa8c8;font-size:.85rem;font-style:italic;line-height:1.4;margin-bottom:8px}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.meta{background:#0a0e1a;color:#7a8aa0;font-size:.75rem;padding:4px 10px;border-radius:12px;border:1px solid #232a4a}
+.shot{background:#11162a;border:1px solid #232a4a;border-radius:14px;padding:14px;margin-bottom:14px;position:relative}
+.shot-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #232a4a}
+.shot-num{background:#e94560;color:#fff;font-weight:700;font-size:.8rem;padding:4px 11px;border-radius:10px}
+.shot-time{color:#7a8aa0;font-size:.78rem}
+.shot-cam{color:#4ecdc4;font-size:.78rem;font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
+.field{background:#0a0e1a;border-radius:9px;padding:8px 11px;border-left:3px solid #2a3454}
+.field .k{color:#556680;font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:2px}
+.field .v{color:#c8d4e0;font-size:.85rem;line-height:1.45}
+.dlg{background:#1a0f2e;border-left:4px solid #e94560;border-radius:10px;padding:11px 14px;margin:10px 0}
+.dlg .who{color:#4ecdc4;font-size:.78rem;font-weight:700;margin-bottom:4px}
+.dlg .te{font-size:1.05rem;color:#ffd166;font-weight:600;line-height:1.5}
+.dlg .en{font-size:.8rem;color:#7a8aa0;font-style:italic;margin-top:4px;line-height:1.4}
+.aip{background:#081a12;border:1px solid #1f7a52;border-radius:10px;padding:11px 13px;margin-top:10px}
+.aip .k{color:#3ddc84;font-size:.68rem;font-weight:700;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.aip .k button{background:#1f7a52;color:#fff;font-size:.68rem;padding:4px 10px;border-radius:8px}
+.aip .k button:hover{background:#2a9a68}
+.aip p{font-size:.83rem;color:#a8c8b8;line-height:1.55;margin-top:7px;user-select:text}
+.punch-box{background:linear-gradient(135deg,#2a1a0a,#1a1208);border:2px solid #f0a500;border-radius:14px;padding:16px;margin-bottom:14px}
+.punch-box .k{color:#f0a500;font-size:.72rem;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.punch-box .v{color:#ffd166;font-size:1.1rem;font-weight:700;line-height:1.5}
+.notes{background:#11162a;border:1px solid #232a4a;border-radius:14px;padding:14px;margin-bottom:14px}
+.notes .k{color:#8fa8c8;font-size:.72rem;font-weight:700;letter-spacing:.8px;margin-bottom:6px}
+.notes .v{color:#b8c8dc;font-size:.85rem;line-height:1.6;white-space:pre-wrap}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:#e94560;color:#fff;padding:11px 26px;border-radius:40px;font-weight:600;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:#556680;padding:40px 20px;font-size:.9rem;line-height:1.6}
+.models-box{margin-top:10px;background:#0a0e1a;border:1px solid #2a3454;border-radius:10px;padding:10px;font-size:.8rem;max-height:180px;overflow-y:auto;display:none}
+.models-box.show{display:block}
+.model-item{padding:5px 8px;border-radius:6px;color:#a8b8cc;cursor:pointer;font-family:monospace}
+.model-item:hover{background:#1a2240;color:#4ecdc4}
+.install-banner{background:linear-gradient(135deg,#1e3a2e,#0f2a1e);border:1px solid #3ddc84;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:none;align-items:center;gap:10px;flex-wrap:wrap}
+.install-banner.show{display:flex}
+.install-banner p{flex:1;color:#a8e0c0;font-size:.85rem;line-height:1.4;margin:0}
+.install-banner button{background:#3ddc84;color:#0f1220;padding:9px 18px;font-size:.85rem;font-weight:700}
+.install-banner button:hover{background:#2ac06f}
+@media(max-width:600px){.app{padding:14px}h1{font-size:1.15rem}.fields{grid-template-columns:1fr}.dlg .te{font-size:.98rem}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="install-banner" id="installBanner">
+    <p>📲 ఈ యాప్‌ని మీ హోమ్ స్క్రీన్‌కి ఇన్‌స్టాల్ చేసుకోండి!</p>
+    <button id="installBtn">Install App</button>
+  </div>
+
+  <h1>🎬 AI తెలుగు కామెడీ స్టూడియో</h1>
+  <p class="subhead">అన్‌లిమిటెడ్ స్క్రిప్ట్‌లు • షాట్ బై షాట్ • AI వీడియో ప్రాంప్ట్‌లతో</p>
+
+  <div class="panel">
+    <details id="setupDetails">
+      <summary>⚙️ AI Setup — ఒకసారి మాత్రమే (API Key)</summary>
+      <div class="setup-grid">
+        <div>
+          <label>AI Provider</label>
+          <select id="provider"></select>
+        </div>
+        <div>
+          <label>Model</label>
+          <select id="model"></select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label>API Key</label>
+          <input type="password" id="apiKey" placeholder="Paste your API key here" autocomplete="off">
+          <div class="hint" id="keyHint"></div>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button class="alt" id="saveKeyBtn" style="padding:9px 18px;font-size:.85rem">💾 Save Key</button>
+        <button class="alt" id="checkModelsBtn" style="padding:9px 18px;font-size:.85rem">🔍 Check Available Models</button>
+        <button class="alt" id="clearKeyBtn" style="padding:9px 18px;font-size:.85rem">🗑 Clear</button>
+      </div>
+      <div class="models-box" id="modelsBox"></div>
+      <div class="hint" style="margin-top:10px">🔒 మీ key మీ బ్రౌజర్‌లో మాత్రమే save అవుతుంది. ఎవరికీ పంపబడదు — నేరుగా AI provider కి మాత్రమే వెళ్తుంది.</div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h3>👥 Characters (2–5 ఎంచుకోండి)</h3>
+    <div class="chips" id="charChips"></div>
+
+    <div class="opts">
+      <div>
+        <label>Theme</label>
+        <select id="theme"></select>
+      </div>
+      <div>
+        <label>Setting</label>
+        <select id="setting"></select>
+      </div>
+      <div>
+        <label>Comedy Intensity</label>
+        <select id="intensity"></select>
+      </div>
+      <div>
+        <label>Duration</label>
+        <select id="duration"></select>
+      </div>
+      <div>
+        <label>Number of Shots</label>
+        <select id="shots"></select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="genBtn">🎬 Generate Script</button>
+      <button class="alt" id="randomBtn">🎲 Surprise Me</button>
+    </div>
+  </div>
+
+  <div id="status"></div>
+  <div id="output">
+    <div class="empty">⚙️ మొదట పైన AI Setup లో మీ API Key పెట్టండి.<br>తర్వాత characters ఎంచుకుని <b>🎬 Generate Script</b> నొక్కండి.<br><br>ప్రతి సారీ కొత్తది, ఎప్పుడూ రిపీట్ కాదు.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CHARACTERS = [
+  { te:"అత్తయ్య", en:"Atthayya — mother-in-law, 55, red saree, grey hair in a bun, gold nose ring, sharp tongue" },
+  { te:"కొడుకు", en:"Koduku — son/husband, 30, simple checked shirt, confused face, always caught between mother and wife" },
+  { te:"కోడలు", en:"Kodalu — daughter-in-law, 27, modern cotton saree, smart, sarcastic, quick comebacks" },
+  { te:"పక్కింటి ఆంటీ", en:"Pakkinti Aunty — neighbour, 45, nighty or saree, peeks over the compound wall, loud gossip" },
+  { te:"టీ స్టాల్ బాబాయి", en:"Tea Stall Babai — 50, white shirt, lungi, thick moustache, street-smart, always calculating" },
+  { te:"ఇన్ఫ్లుయెన్సర్ బాయ్", en:"Influencer Boy — 22, trendy t-shirt, cap, selfie stick, speaks English-Telugu mix, always filming" },
+  { te:"బుజ్జి", en:"Bujji — cute kid, 7, school uniform, big innocent eyes, delivers savage answers with a straight face" },
+  { te:"స్కూల్ టీచర్", en:"School Teacher — 35, simple saree, spectacles, strict, tired of village excuses" },
+  { te:"విలేజ్ ప్రెసిడెంట్", en:"Village President — 60, white shirt, veshti, big talk, zero work, always near a coconut tree" },
+  { te:"తాత", en:"Thatha — grandfather, 75, white dhoti, walking stick, forgetful, gives wise-sounding nonsense" }
+];
+
+const THEMES = ["Family roast","Village politics","Tea stall gossip","Neighbour war","School days","Love & marriage","Festival chaos","Money problems","Village election","Random surprise"];
+const SETTINGS = ["Village house (kitchen)","Village house (courtyard)","Tea stall","Street / bazaar","School","Farm / field","Temple","Bus stop","Panchayat office","Random surprise"];
+const INTENSITY = ["Mild","Spicy","Savage (roast)"];
+
+const PROVIDERS = {
+  gemini: {
+    name: "Google Gemini (free tier)",
+    models: ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"],
+    keyHint: 'Free key → <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>'
+  },
+  openai: {
+    name: "OpenAI",
+    models: ["gpt-4o-mini","gpt-4o","gpt-4.1-mini"],
+    keyHint: 'Key → <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a> (paid)'
+  },
+  groq: {
+    name: "Groq (fast, free tier)",
+    models: ["llama-3.3-70b-versatile","llama-3.1-8b-instant"],
+    keyHint: 'Free key → <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>'
+  },
+  openrouter: {
+    name: "OpenRouter",
+    models: ["google/gemini-2.0-flash-001","meta-llama/llama-3.3-70b-instruct:free"],
+    keyHint: 'Key → <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>'
+  }
+};
+
+let selectedChars = new Set(["అత్తయ్య","కోడలు","పక్కింటి ఆంటీ"]);
+let currentData = null;
+let currentText = "";
+let busy = false;
+let installPromptEvent = null;
+
+const $ = id => document.getElementById(id);
+const outputEl = $("output"), statusEl = $("status"), toastEl = $("toast");
+
+function fillSelect(sel, arr, def){
+  sel.innerHTML = arr.map(v => `<option${v===def?" selected":""}>${v}</option>`).join("");
+}
+
+function buildUI(){
+  $("charChips").innerHTML = "";
+  CHARACTERS.forEach(c => {
+    const el = document.createElement("span");
+    el.className = "chip" + (selectedChars.has(c.te) ? " on" : "");
+    el.textContent = c.te;
+    el.onclick = () => {
+      if (selectedChars.has(c.te)) selectedChars.delete(c.te);
+      else selectedChars.add(c.te);
+      el.classList.toggle("on");
+    };
+    $("charChips").appendChild(el);
+  });
+
+  fillSelect($("theme"), THEMES, "Family roast");
+  fillSelect($("setting"), SETTINGS, "Village house (kitchen)");
+  fillSelect($("intensity"), INTENSITY, "Savage (roast)");
+  fillSelect($("duration"), ["30 seconds","35 seconds","40 seconds"], "35 seconds");
+  fillSelect($("shots"), ["6 shots","7 shots","8 shots"], "7 shots");
+
+  const provSel = $("provider");
+  provSel.innerHTML = Object.keys(PROVIDERS).map(k => `<option value="${k}">${PROVIDERS[k].name}</option>`).join("");
+  provSel.onchange = () => { refreshModels(); refreshKeyHint(); localStorage.setItem("ai_prov", provSel.value); };
+
+  refreshModels();
+  refreshKeyHint();
+
+  const savedProv = localStorage.getItem("ai_prov") || "gemini";
+  if (PROVIDERS[savedProv]) provSel.value = savedProv;
+  refreshModels();
+  const savedModel = localStorage.getItem("ai_model");
+  if (savedModel && [...$("model").options].some(o => o.value === savedModel)) $("model").value = savedModel;
+  const savedKey = localStorage.getItem("ai_key");
+  if (savedKey) $("apiKey").value = savedKey;
+
+  if (!savedKey) $("setupDetails").open = true;
+}
+
+function refreshModels(){
+  const p = PROVIDERS[$("provider").value];
+  fillSelect($("model"), p.models, p.models[0]);
+}
+function refreshKeyHint(){
+  $("keyHint").innerHTML = PROVIDERS[$("provider").value].keyHint;
+}
+
+function showStatus(type, msg){
+  statusEl.className = type;
+  statusEl.innerHTML = msg;
+  statusEl.style.display = "block";
+}
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+
+function getRecentTitles(){
+  try { return JSON.parse(localStorage.getItem("recent_titles") || "[]"); }
+  catch { return []; }
+}
+function pushRecentTitle(t){
+  let arr = getRecentTitles();
+  arr.unshift(t);
+  arr = [...new Set(arr)].slice(0, 25);
+  localStorage.setItem("recent_titles", JSON.stringify(arr));
+}
+
+function buildPrompt(){
+  const chars = [...selectedChars].map(te => {
+    const c = CHARACTERS.find(x => x.te === te);
+    return `${c.te} (${c.en})`;
+  }).join("\n  ");
+  const recent = getRecentTitles();
+  const seed = Math.random().toString(36).slice(2, 10) + "-" + Date.now();
+
+  return `You are a professional Telugu comedy scriptwriter AND an AI film director who makes viral 30-40 second Instagram Reels in the Telugu village comedy style.
+
+Write ONE brand-new, never-seen-before comedy script.
+
+=== INPUT ===
+MANDATORY CHARACTERS (use ALL of these, no others):
+  ${chars}
+
+THEME: ${$("theme").value}
+SETTING: ${$("setting").value}
+COMEDY INTENSITY: ${$("intensity").value}
+TARGET DURATION: ${$("duration").value}
+NUMBER OF SHOTS: ${$("shots").value}
+UNIQUE SEED (use to make this script one-of-a-kind): ${seed}
+
+=== WRITING RULES ===
+1. Pure roast comedy. NO philosophy, NO moral lessons, NO preachy endings, NO sad endings.
+2. Every shot must escalate the comedy. The LAST shot must end on a killer punchline that makes people rewatch.
+3. Dialogues in natural spoken Telugu (Telugu script). Short, punchy, 1-2 lines max per shot. Use village slang.
+4. The first shot must contain a strong HOOK that stops the scroll in 1-2 seconds.
+5. Characters must roast each other with clever comebacks - not abuse, not vulgar.
+6. Avoid repeating these recent titles: ${recent.length ? recent.join(" | ") : "(none yet)"}
+
+=== PRODUCTION RULES (very important - this will be shot with AI video tools) ===
+7. For EVERY shot give: location, environment, lighting, camera_angle, camera_movement, lens, character, expression, body_language, action, props, sound_effects.
+8. "ai_video_prompt" MUST be in ENGLISH and extremely detailed: character age + clothing + face + expression + body language + action + background + camera angle + lens + lighting + mood + style tags. It must be directly pasteable into Veo / Kling / Runway / Sora.
+9. Do NOT put Telugu dialogue inside ai_video_prompt. Describe the lip movement and emotion instead (e.g. "lips moving angrily", "jaw dropped in shock").
+10. End every ai_video_prompt with: "vertical 9:16 aspect ratio, cinematic, realistic, natural skin texture, shallow depth of field".
+
+=== OUTPUT ===
+Return ONLY valid JSON. No markdown, no code fences, no explanation. Exactly this shape:
+
+{
+  "title": "Telugu title with a funny twist",
+  "hook": "Telugu hook line for the first 2 seconds",
+  "logline": "One line English summary",
+  "setting": "Short English description of the overall location and time of day",
+  "total_duration": 36,
+  "scenes": [
+    {
+      "shot": 1,
+      "duration": 6,
+      "location": "English",
+      "environment": "English",
+      "lighting": "English",
+      "camera_angle": "English",
+      "camera_movement": "English",
+      "lens": "English",
+      "character": "Telugu character name",
+      "expression": "English",
+      "body_language": "English",
+      "action": "English",
+      "props": "English",
+      "sound_effects": "English",
+      "dialogue_telugu": "Telugu dialogue",
+      "dialogue_english": "English translation",
+      "ai_video_prompt": "Long detailed English prompt"
+    }
+  ],
+  "punchline": "The final killer Telugu line",
+  "caption": "Instagram caption in Telugu + English with 8-12 hashtags",
+  "editing_notes": "English notes on cuts, sound effects, timing, text overlays"
+}`;
+}
+
+async function callGemini(apiKey, model, prompt){
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const body = {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: {
+      maxOutputTokens: 8192,
+      responseMimeType: "application/json",
+      thinkingConfig: { thinkingLevel: "LOW" }
+    }
+  };
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok){
+    const t = await res.text();
+    if (res.status === 404 || /not found|not available|unsupported/i.test(t)){
+      throw new Error(`Model "${model}" is not available on your API key. Open ⚙️ Setup → "🔍 Check Available Models" to see the exact names, or try another model from the dropdown. Raw: ${t.slice(0, 300)}`);
+    }
+    if (res.status === 401 || /api key/i.test(t)){
+      throw new Error("API Key తప్పు. ⚙️ Setup లో key మళ్లీ చెక్ చేయండి.");
+    }
+    if (res.status === 429 || /quota|rate/i.test(t)){
+      throw new Error("Rate limit అయింది. 60 సెకన్లు ఆగి మళ్లీ ప్రయత్నించండి.");
+    }
+    throw new Error("Gemini error " + res.status + ": " + t.slice(0, 400));
+  }
+  const data = await res.json();
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  const text = parts.map(p => p.text || "").join("").trim();
+  if (!text){
+    const reason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || "unknown";
+    throw new Error("Empty response from Gemini (reason: " + reason + "). Try again.");
+  }
+  return text;
+}
+
+async function callOpenAICompatible(baseUrl, apiKey, model, prompt, extraHeaders){
+  const res = await fetch(baseUrl + "/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + apiKey, ...(extraHeaders || {}) },
+    body: JSON.stringify({
+      model,
+      messages:[
+        { role:"system", content:"You are a JSON-only API. Output valid JSON and nothing else." },
+        { role:"user", content: prompt }
+      ],
+      temperature: 1.05,
+      max_tokens: 8000,
+      response_format: { type:"json_object" }
+    })
+  });
+  if (!res.ok){
+    const t = await res.text();
+    throw new Error("API error " + res.status + ": " + t.slice(0, 400));
+  }
+  const data = await res.json();
+  const text = data?.choices?.[0]?.message?.content || "";
+  if (!text) throw new Error("Empty response. " + JSON.stringify(data).slice(0,300));
+  return text;
+}
+
+async function callAI(prompt){
+  const prov = $("provider").value;
+  const model = $("model").value;
+  const key = $("apiKey").value.trim();
+  if (!key) throw new Error("API Key లేదు. పైన ⚙️ AI Setup లో మీ key పెట్టండి.");
+  if (prov === "gemini") return callGemini(key, model, prompt);
+  if (prov === "openai") return callOpenAICompatible("https://api.openai.com/v1", key, model, prompt);
+  if (prov === "groq") return callOpenAICompatible("https://api.groq.com/openai/v1", key, model, prompt);
+  if (prov === "openrouter") return callOpenAICompatible("https://openrouter.ai/api/v1", key, model, prompt, {
+    "HTTP-Referer": location.origin || "https://localhost",
+    "X-Title": "Telugu Comedy Script Studio"
+  });
+  throw new Error("Unknown provider");
+}
+
+async function checkModels(){
+  const prov = $("provider").value;
+  const key = $("apiKey").value.trim();
+  if (!key) return toast("ముందు API key పెట్టండి!");
+  const box = $("modelsBox");
+  box.classList.add("show");
+  box.textContent = "⏳ Loading models...";
+  try {
+    let names = [];
+    if (prov === "gemini"){
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      if (!res.ok) throw new Error("HTTP " + res.status + ": " + (await res.text()).slice(0, 200));
+      const data = await res.json();
+      names = (data?.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map(m => (m.name || "").replace(/^models\//, ""))
+        .filter(Boolean);
+    } else if (prov === "openai"){
+      const res = await fetch("https://api.openai.com/v1/models", { headers: { "Authorization": "Bearer " + key } });
+      const data = await res.json();
+      names = (data?.data || []).map(m => m.id);
+    } else if (prov === "groq"){
+      const res = await fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": "Bearer " + key } });
+      const data = await res.json();
+      names = (data?.data || []).map(m => m.id);
+    } else if (prov === "openrouter"){
+      const res = await fetch("https://openrouter.ai/api/v1/models");
+      const data = await res.json();
+      names = (data?.data || []).map(m => m.id);
+    }
+    if (!names.length){ box.textContent = "❌ No models returned for this key."; return; }
+    box.innerHTML = `<div style="color:#3ddc84;margin-bottom:6px;font-weight:600">✅ Available models (${names.length}) — click one to select:</div>`
+      + names.map(n => `<div class="model-item" data-name="${n}">${n}</div>`).join("");
+    box.querySelectorAll(".model-item").forEach(el => {
+      el.onclick = () => {
+        const n = el.getAttribute("data-name");
+        if (![...$("model").options].some(o => o.value === n)){
+          const opt = document.createElement("option");
+          opt.textContent = n; opt.value = n;
+          $("model").appendChild(opt);
+        }
+        $("model").value = n;
+        localStorage.setItem("ai_model", n);
+        toast("✅ Model ఎంచుకున్నారు: " + n);
+      };
+    });
+  } catch (err){
+    box.textContent = "❌ " + (err.message || err);
+  }
+}
+
+function extractJSON(text){
+  let t = (text || "").trim();
+  t = t.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+  const s = t.indexOf("{");
+  const e = t.lastIndexOf("}");
+  if (s === -1 || e === -1) throw new Error("AI returned no JSON. Raw: " + t.slice(0,300));
+  t = t.slice(s, e + 1);
+  try { return JSON.parse(t); }
+  catch(err){ t = t.replace(/,\s*([}\]])/g, "$1"); return JSON.parse(t); }
+}
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function field(k, v){
+  if (!v) return "";
+  return `<div class="field"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`;
+}
+
+function renderScript(d){
+  currentData = d;
+  const scenes = Array.isArray(d.scenes) ? d.scenes : [];
+  const totalDur = d.total_duration || scenes.reduce((a,s) => a + (Number(s.duration)||0), 0);
+  let html = "";
+
+  html += `<div class="script-head">
+    <h2>🎬 ${esc(d.title || "Untitled")}</h2>
+    ${d.hook ? `<div class="hookline">💥 ${esc(d.hook)}</div>` : ""}
+    ${d.logline ? `<div class="logline">${esc(d.logline)}</div>` : ""}
+    <div class="meta-row">
+      ${d.setting ? `<span class="meta">📍 ${esc(d.setting)}</span>` : ""}
+      ${totalDur ? `<span class="meta">⏱ ${esc(totalDur)}s</span>` : ""}
+      <span class="meta">🎞 ${scenes.length} shots</span>
+      <span class="meta">🎭 ${esc([...selectedChars].join(", "))}</span>
+    </div>
+  </div>`;
+
+  scenes.forEach((s, i) => {
+    const isLast = i === scenes.length - 1;
+    html += `<div class="shot">
+      <div class="shot-head">
+        <span class="shot-num">SHOT ${esc(s.shot || i+1)}</span>
+        <span class="shot-time">⏱ ${esc(s.duration || "?")}s</span>
+        ${s.camera_angle ? `<span class="shot-cam">📷 ${esc(s.camera_angle)}</span>` : ""}
+        ${isLast ? `<span class="shot-cam" style="color:#f0a500">🔥 PUNCH SHOT</span>` : ""}
+      </div>
+      <div class="fields">
+        ${field("Location", s.location)}
+        ${field("Environment", s.environment)}
+        ${field("Lighting", s.lighting)}
+        ${field("Camera Angle", s.camera_angle)}
+        ${field("Camera Movement", s.camera_movement)}
+        ${field("Lens", s.lens)}
+        ${field("Expression", s.expression)}
+        ${field("Body Language", s.body_language)}
+        ${field("Action", s.action)}
+        ${field("Props", s.props)}
+        ${field("Sound Effects", s.sound_effects)}
+      </div>
+      ${s.dialogue_telugu ? `<div class="dlg">
+        <div class="who">🗣 ${esc(s.character || "")}</div>
+        <div class="te">"${esc(s.dialogue_telugu)}"</div>
+        ${s.dialogue_english ? `<div class="en">${esc(s.dialogue_english)}</div>` : ""}
+      </div>` : ""}
+      ${s.ai_video_prompt ? `<div class="aip">
+        <div class="k"><span>🤖 AI VIDEO PROMPT</span><button data-copy="${esc(s.ai_video_prompt)}">📋 Copy</button></div>
+        <p>${esc(s.ai_video_prompt)}</p>
+      </div>` : ""}
+    </div>`;
+  });
+
+  if (d.punchline){
+    html += `<div class="punch-box">
+      <div class="k">🔥 FINAL PUNCHLINE</div>
+      <div class="v">"${esc(d.punchline)}"</div>
+    </div>`;
+  }
+  if (d.caption){
+    html += `<div class="notes">
+      <div class="k">📱 INSTAGRAM CAPTION</div>
+      <div class="v">${esc(d.caption)}</div>
+    </div>`;
+  }
+  if (d.editing_notes){
+    html += `<div class="notes">
+      <div class="k">✂️ EDITING NOTES</div>
+      <div class="v">${esc(d.editing_notes)}</div>
+    </div>`;
+  }
+  html += `<div class="actions">
+    <button class="alt" id="copyAllBtn">📋 Copy Full Script</button>
+    <button class="alt" id="dlTxtBtn">📥 Download .txt</button>
+    <button class="alt" id="dlJsonBtn">📥 Download .json</button>
+  </div>`;
+
+  outputEl.innerHTML = html;
+
+  outputEl.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.onclick = async () => {
+      await copyText(btn.getAttribute("data-copy"));
+      toast("✅ Prompt కాపీ అయింది!");
+    };
+  });
+  $("copyAllBtn").onclick = async () => { await copyText(currentText); toast("✅ Full script కాపీ అయింది!"); };
+  $("dlTxtBtn").onclick = () => downloadFile(currentText, "txt", "text/plain");
+  $("dlJsonBtn").onclick = () => downloadFile(JSON.stringify(currentData, null, 2), "json", "application/json");
+
+  currentText = buildPlainText(d);
+}
+
+function buildPlainText(d){
+  const lines = [];
+  lines.push("🎬 " + (d.title || ""));
+  if (d.hook) lines.push("HOOK: " + d.hook);
+  if (d.logline) lines.push("LOGLINE: " + d.logline);
+  if (d.setting) lines.push("SETTING: " + d.setting);
+  lines.push("");
+  (d.scenes || []).forEach((s, i) => {
+    lines.push("──────────────────────────────────");
+    lines.push(`SHOT ${s.shot || i+1}  (${s.duration || "?"}s)  ${s.camera_angle || ""}`);
+    lines.push("──────────────────────────────────");
+    const map = [
+      ["Location", s.location], ["Environment", s.environment], ["Lighting", s.lighting],
+      ["Camera Angle", s.camera_angle], ["Camera Movement", s.camera_movement], ["Lens", s.lens],
+      ["Character", s.character], ["Expression", s.expression], ["Body Language", s.body_language],
+      ["Action", s.action], ["Props", s.props], ["Sound Effects", s.sound_effects]
+    ];
+    map.forEach(([k, v]) => { if (v) lines.push(`${k}: ${v}`); });
+    if (s.dialogue_telugu){
+      lines.push("");
+      lines.push(`${s.character || ""}: "${s.dialogue_telugu}"`);
+      if (s.dialogue_english) lines.push(`   (${s.dialogue_english})`);
+    }
+    if (s.ai_video_prompt){
+      lines.push("");
+      lines.push("AI VIDEO PROMPT:");
+      lines.push(s.ai_video_prompt);
+    }
+    lines.push("");
+  });
+  if (d.punchline){ lines.push("🔥 FINAL PUNCHLINE: \"" + d.punchline + "\""); lines.push(""); }
+  if (d.caption){ lines.push("📱 CAPTION: " + d.caption); lines.push(""); }
+  if (d.editing_notes){ lines.push("✂️ EDITING NOTES: " + d.editing_notes); }
+  return lines.join("\n");
+}
+
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+  }
+}
+
+function downloadFile(content, ext, mime){
+  const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");
+  a.href = url; a.download = `telugu_script_${stamp}.${ext}`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast("📥 Download అయింది!");
+}
+
+async function generate(){
+  if (busy) return;
+  if (selectedChars.size < 2){ showStatus("error", "⚠️ కనీసం 2 characters ఎంచుకోండి."); return; }
+  const key = $("apiKey").value.trim();
+  if (!key){
+    showStatus("error", "⚠️ API Key లేదు. పైన ⚙️ AI Setup తెరిచి key పెట్టండి.");
+    $("setupDetails").open = true;
+    return;
+  }
+  busy = true;
+  $("genBtn").disabled = true;
+  const t0 = Date.now();
+  showStatus("loading", "🤖 AI మీ స్క్రిప్ట్ రాస్తోంది... (సుమారు 15–30 సెకన్లు)");
+  const timer = setInterval(() => {
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    showStatus("loading", `🤖 AI మీ స్క్రిప్ట్ రాస్తోంది... ${sec}s — ఆగండి, పంచ్ డైలాగ్‌లు రూపొందుతున్నాయి!`);
+  }, 1000);
+  try {
+    const raw = await callAI(buildPrompt());
+    const data = extractJSON(raw);
+    if (!data.scenes || !Array.isArray(data.scenes) || data.scenes.length === 0){
+      throw new Error("AI returned a script with no scenes. Try again.");
+    }
+    pushRecentTitle(data.title || "untitled");
+    renderScript(data);
+    const dur = data.total_duration || data.scenes.reduce((a,s)=>a+(Number(s.duration)||0),0);
+    showStatus("ok", `✅ స్క్రిప్ట్ సిద్ధం! ${data.scenes.length} shots · ~${dur}s · "${esc(data.title||"")}"`);
+  }
+  catch (err){
+    console.error(err);
+    let msg = err.message || String(err);
+    if (msg.includes("Failed to fetch") || msg.includes("NetworkError")){
+      msg = "Network error. Internet connection చెక్ చేయండి. (Chrome వాడండి.)";
+    }
+    showStatus("error", "❌ " + esc(msg));
+  }
+  finally {
+    clearInterval(timer);
+    busy = false;
+    $("genBtn").disabled = false;
+  }
+}
+
+$("saveKeyBtn").onclick = () => {
+  const k = $("apiKey").value.trim();
+  if (!k) return toast("Key ఖాళీగా ఉంది!");
+  localStorage.setItem("ai_key", k);
+  localStorage.setItem("ai_prov", $("provider").value);
+  localStorage.setItem("ai_model", $("model").value);
+  toast("💾 Key save అయింది!");
+  $("setupDetails").open = false;
+};
+$("checkModelsBtn").onclick = checkModels;
+$("clearKeyBtn").onclick = () => {
+  localStorage.removeItem("ai_key");
+  $("apiKey").value = "";
+  toast("🗑 Key తొలగించబడింది");
+};
+$("provider").onchange = () => {
+  refreshModels(); refreshKeyHint();
+  localStorage.setItem("ai_prov", $("provider").value);
+};
+$("model").onchange = () => localStorage.setItem("ai_model", $("model").value);
+$("genBtn").onclick = generate;
+$("randomBtn").onclick = () => {
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  $("theme").value = pick(THEMES);
+  $("setting").value = pick(SETTINGS);
+  $("intensity").value = pick(INTENSITY);
+  const shuffled = [...CHARACTERS].sort(() => Math.random() - 0.5);
+  selectedChars = new Set(shuffled.slice(0, 3).map(c => c.te));
+  buildUI();
+  toast("🎲 Random combo సిద్ధం!");
+};
+
+/* ============ PWA INSTALL HANDLING ============ */
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPromptEvent = e;
+  $("installBanner").classList.add("show");
+});
+
+$("installBtn").onclick = async () => {
+  if (!installPromptEvent) return;
+  installPromptEvent.prompt();
+  const { outcome } = await installPromptEvent.userChoice;
+  if (outcome === "accepted") toast("🎉 Install అయింది!");
+  installPromptEvent = null;
+  $("installBanner").classList.remove("show");
+};
+
+window.addEventListener("appinstalled", () => {
+  $("installBanner").classList.remove("show");
+  toast("✅ App installed!");
+});
+
+/* Service worker */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+/* INIT */
+buildUI();
+</script>
+</body>
+</html>
